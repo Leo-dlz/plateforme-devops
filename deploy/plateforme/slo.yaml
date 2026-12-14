@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-api
+  namespace: supervision
+  labels:
+    release: supervision
+spec:
+  groups:
+    - name: slo-api
+      rules:
+        - record: api:erreurs_5xx:ratio_rate2m
+          expr: |
+            sum(rate(http_requests_total{namespace="dev", status=~"5.."}[2m]))
+            /
+            sum(rate(http_requests_total{namespace="dev"}[2m]))
+        - alert: BudgetErreurApi
+          expr: api:erreurs_5xx:ratio_rate2m > (14.4 * 0.01)
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Budget d'erreur de l'API dev consommé trop vite"
