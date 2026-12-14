@@ -1,6 +1,6 @@
 # TP3 : declenchement du pipeline CI
 # Image de base volontairement ancienne : elle sera corrigée plus tard dans le cours.
-FROM python:3.9-slim-buster
+FROM python:3.12-slim
 LABEL org.opencontainers.image.source="https://github.com/Leo-dlz/plateforme-devops"
 WORKDIR /app
 COPY requirements.txt .
