@@ -10,4 +10,4 @@ resources:
 images:
 - name: api
   newName: ghcr.io/leo-dlz/plateforme-devops
-  newTag: aa28b7e3
+  newTag: dc8d1487
